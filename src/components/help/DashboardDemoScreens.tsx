@@ -13,9 +13,11 @@ import {
   ChevronRight,
   ChevronUp,
   ClipboardList,
+  Image as ImageIcon,
   Clock,
   ExternalLink,
   Eye,
+  Loader2,
   FileText,
   Film,
   GraduationCap,
@@ -32,6 +34,7 @@ import {
   Monitor,
   Navigation,
   Phone,
+  Plus,
   Save,
   Search,
   Settings,
@@ -45,7 +48,7 @@ import {
   Zap,
 } from 'lucide-react'
 import type { GuideView } from './GuidePlayer'
-import type { Device, Lang } from './SignupDemoScreens'
+import { DEVICE, SiteHeader, type Device, type Lang } from './SignupDemoScreens'
 
 /**
  * Copies of the model dashboard for the animated "fill in your profile" and
@@ -62,7 +65,9 @@ import type { Device, Lang } from './SignupDemoScreens'
  */
 
 export type DashScreen =
-  | 'home' | 'bio' | 'about' | 'contact' | 'area' | 'media' | 'services' | 'activate' | 'success'
+  | 'home' | 'bio' | 'about' | 'contact' | 'area' | 'media' | 'services' | 'activate' | 'success' | 'story'
+  /** The public home page, seen while signed in as the model. */
+  | 'public'
 
 const PATHS: Record<DashScreen, string> = {
   home: '/dashboard/model',
@@ -74,6 +79,8 @@ const PATHS: Record<DashScreen, string> = {
   services: '/dashboard/model/profile/services',
   activate: '/dashboard/model/activate-ad',
   success: '/dashboard/checkout/success',
+  story: '/dashboard/model/upload-story',
+  public: '',
 }
 
 /** Safari on the iPhone shows only the domain in its address bar; the laptop shows the full path. */
@@ -83,8 +90,12 @@ export const dashUrl = (screen: string, device: Device) =>
 /** Dashboard pages have no title of their own, so the tab shows the site default. */
 export const dashTabTitle = () => 'NiceModels.ch – Das Erotikportal der Schweiz'
 
-/** The phone has a 56px top bar above the page; the laptop's sidebar sits beside it. */
-export const dashHeader = (device: Device) => (device === 'phone' ? 56 : 0)
+/**
+ * The phone has a 56px top bar above the page; the laptop's sidebar sits beside it.
+ * The public home page has the site header instead.
+ */
+export const dashHeader = (device: Device, screen?: string) =>
+  screen === 'public' ? DEVICE[device].header : device === 'phone' ? 56 : 0
 
 const PROFILE_SCREENS: DashScreen[] = ['bio', 'about', 'contact', 'area', 'media', 'services']
 
@@ -179,6 +190,19 @@ const UI = {
       title: 'Aktivierung abgeschlossen', desc: 'Deine Sedcard ist aktiv und in der Suche sichtbar.', order: 'Bestellung', items: 'Artikel',
       item: '30 Days', itemType: '(ad package)', total: 'Gesamt', method: 'Zahlungsmethode', free: 'Kostenlos', cta: 'Bestellverlauf',
     },
+    story: {
+      title: 'Story hochladen', subtitle: 'Teile ein Foto oder Video, das 24 Stunden lang sichtbar ist', back: 'Zurück',
+      clickToUpload: 'Zum Hochladen klicken', imageOrVideo: 'Bild oder Video (max. 50 MB)', displayDuration: 'Anzeigedauer',
+      seconds: (n: number) => `${n} Sekunden`, uploading: 'Wird hochgeladen...', post: 'Story posten', visible24: '24 Stunden lang sichtbar',
+      active: 'Aktive Stories', activeCount: (n: number) => `${n} aktiv`, noActive: 'Keine aktiven Stories. Lade oben eine hoch!',
+      photo: 'Foto', left: 'Noch 23h 59m', success: 'Story erfolgreich hochgeladen!',
+      picker: ['Fotomediathek', 'Foto oder Video aufnehmen', 'Datei auswählen'],
+    },
+    publicHome: {
+      h1: 'Escort Models & Clubs in der Schweiz', addStory: 'Story hinzufügen',
+      filters: ['Region', 'Stadt, PLZ oder Live-Standort', 'Alle Karten durchsuchen...'],
+      adLabel: 'Werbefläche frei', adTitle: 'Ihre Werbung hier', adText: 'Erreichen Sie täglich tausende Besucher auf NiceModels.ch.', adCta: 'Banner buchen',
+    },
   },
   en: {
     sidebar: {
@@ -266,6 +290,19 @@ const UI = {
       title: 'Activation complete', desc: 'Your sedcard is active and visible in search.', order: 'Order', items: 'Items',
       item: '30 Days', itemType: '(ad package)', total: 'Total', method: 'Payment method', free: 'Free', cta: 'Purchase History',
     },
+    story: {
+      title: 'Upload Story', subtitle: 'Share a photo or video visible for 24 hours', back: 'Back',
+      clickToUpload: 'Click to upload', imageOrVideo: 'Image or Video (max 50MB)', displayDuration: 'Display Duration',
+      seconds: (n: number) => `${n} seconds`, uploading: 'Uploading...', post: 'Post Story', visible24: 'Visible for 24 hours',
+      active: 'Active stories', activeCount: (n: number) => `${n} active`, noActive: 'No active stories. Upload one above!',
+      photo: 'Photo', left: '23h 59m left', success: 'Story uploaded successfully!',
+      picker: ['Photo Library', 'Take Photo or Video', 'Choose File'],
+    },
+    publicHome: {
+      h1: 'Escort Models & Clubs in Switzerland', addStory: 'Add Story',
+      filters: ['Region', 'City, postal code, or live location', 'Search all cards...'],
+      adLabel: 'Ad space available', adTitle: 'Your ad here', adText: 'Reach thousands of visitors on NiceModels.ch every day.', adCta: 'Book a banner',
+    },
   },
 } as const
 
@@ -283,6 +320,14 @@ const ZURICH_PLZ = ['8001', '8002', '8003', '8004', '8005', '8006']
 
 export function DashboardOverlay({ device, lang, screen, has }: GuideView) {
   const phone = device === 'phone'
+  if (screen === 'public') {
+    // The site header as a signed-in visitor sees it ('onboarding' is the signed-in variant of the copy).
+    return (
+      <div className="absolute inset-x-0 z-10" style={{ top: -1, paddingTop: 1, background: '#e8f4fd', transform: 'translateZ(0)' }}>
+        <SiteHeader device={device} screen="onboarding" lang={lang} has={() => false} />
+      </div>
+    )
+  }
   if (!phone) {
     return (
       <aside className="absolute left-0 top-0 z-20 flex h-full w-[280px] flex-col border-r border-gray-200 bg-white shadow-sm">
@@ -299,7 +344,9 @@ export function DashboardOverlay({ device, lang, screen, has }: GuideView) {
         <span data-demo="nav-menu" className="flex h-9 w-9 items-center justify-center rounded-lg text-gray-700">
           <Menu className="h-5 w-5" />
         </span>
-        <Image src="/logo.webp" alt="" width={120} height={36} className="h-7 w-auto object-contain" />
+        <span data-demo="nav-logo-top">
+          <Image src="/logo.webp" alt="" width={120} height={36} className="h-7 w-auto object-contain" />
+        </span>
         <span className="relative p-2 text-gray-600">
           <Bell className="h-6 w-6" />
         </span>
@@ -342,7 +389,9 @@ function SidebarContent({ device, lang, screen, has }: Pick<GuideView, 'device' 
     <>
       <div className={`border-b border-gray-100 ${phone ? 'p-4' : 'p-6'}`}>
         <div className={`flex items-center justify-between ${phone ? 'mb-1' : 'mb-3'}`}>
-          <Image src="/logo.webp" alt="" width={162} height={48} className={`${phone ? 'h-8' : 'h-10'} w-auto object-contain`} />
+          <span data-demo={phone ? undefined : 'nav-logo'}>
+            <Image src="/logo.webp" alt="" width={162} height={48} className={`${phone ? 'h-8' : 'h-10'} w-auto object-contain`} />
+          </span>
           <div className="flex items-center gap-2">
             <span className="relative p-2 text-gray-600">
               <Bell className="h-6 w-6" />
@@ -402,8 +451,17 @@ function SidebarContent({ device, lang, screen, has }: Pick<GuideView, 'device' 
             <span>{ui.buyBanner}</span>
           </div>
 
+          <div
+            data-demo="nav-story"
+            className={`flex items-center gap-3 ${item} rounded-lg text-sm font-semibold text-white shadow-sm ${
+              s === 'story' ? 'bg-gradient-to-r from-pink-600 to-rose-600' : 'bg-gradient-to-r from-pink-500 to-rose-500'
+            }`}
+          >
+            <Camera className={icon} />
+            <span>{ui.uploadStory}</span>
+          </div>
+
           {([
-            [Camera, ui.uploadStory],
             [CheckCircle, ui.verification],
             [Building2, ui.clubsAndInvites],
             [MessageSquare, ui.reviews],
@@ -483,7 +541,11 @@ function SelectBox({ id, value, placeholder }: { id?: string; value?: string; pl
 }
 
 /** The <select> popup: a macOS menu in Chrome on the laptop, the iOS popover on the phone. */
-function SelectMenu({ device, options, pick, pickId }: { device: Device; options: readonly string[]; pick: number; pickId: string }) {
+function SelectMenu({ device, options, pick, pickId, current = 0, placeholder = 0 }: {
+  device: Device; options: readonly string[]; pick: number; pickId: string
+  /** Option with the tick (the value set now). */ current?: number
+  /** Greyed-out placeholder option, -1 for none. */ placeholder?: number
+}) {
   if (device === 'phone') {
     return (
       <div className="absolute left-0 top-full z-20 mt-1.5 w-[250px] overflow-hidden rounded-[13px] bg-white/95 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur">
@@ -491,9 +553,9 @@ function SelectMenu({ device, options, pick, pickId }: { device: Device; options
           <div
             key={o}
             data-demo={i === pick ? pickId : undefined}
-            className={`flex h-[44px] items-center gap-2 px-4 text-[17px] ${i < options.length - 1 ? 'border-b border-black/10' : ''} ${i === 0 ? 'text-gray-400' : 'text-black'}`}
+            className={`flex h-[44px] items-center gap-2 px-4 text-[17px] ${i < options.length - 1 ? 'border-b border-black/10' : ''} ${i === placeholder ? 'text-gray-400' : 'text-black'}`}
           >
-            <span className="w-4">{i === 0 && <Check className="h-4 w-4 text-black" strokeWidth={2.5} />}</span>
+            <span className="w-4">{i === current && <Check className="h-4 w-4 text-black" strokeWidth={2.5} />}</span>
             {o}
           </div>
         ))}
@@ -506,9 +568,9 @@ function SelectMenu({ device, options, pick, pickId }: { device: Device; options
         <div
           key={o}
           data-demo={i === pick ? pickId : undefined}
-          className={`relative mx-[5px] flex h-[22px] items-center rounded-[4px] pl-[22px] ${i === pick ? 'bg-[#0a63d6] text-white' : i === 0 ? 'text-gray-500' : 'text-gray-900'}`}
+          className={`relative mx-[5px] flex h-[22px] items-center rounded-[4px] pl-[22px] ${i === pick ? 'bg-[#0a63d6] text-white' : i === placeholder ? 'text-gray-500' : 'text-gray-900'}`}
         >
-          {i === 0 && <Check className="absolute left-[6px] h-3 w-3" strokeWidth={3} />}
+          {i === current && <Check className="absolute left-[6px] h-3 w-3" strokeWidth={3} />}
           {o}
         </div>
       ))}
@@ -603,6 +665,8 @@ export function DashboardPage(view: GuideView) {
     case 'services': return <ServicesPage {...view} />
     case 'activate': return <ActivatePage {...view} />
     case 'success': return <SuccessPage {...view} />
+    case 'story': return <StoryPage {...view} />
+    case 'public': return <PublicHomePage {...view} />
     default: return <HomePage {...view} />
   }
 }
@@ -1373,6 +1437,258 @@ function SuccessPage({ device, lang }: GuideView) {
           </div>
         </div>
       </div>
+    </div>
+  )
+}
+
+/* ───────────────────────── Story ───────────────────────── */
+
+/** A portrait photo placeholder, standing in for the model's own picture. */
+function PortraitPhoto({ className = '' }: { className?: string }) {
+  return (
+    <div className={`flex items-end justify-center overflow-hidden bg-gradient-to-b from-pink-200 via-rose-200 to-rose-300 ${className}`}>
+      <User className="h-3/4 w-3/4 text-white/70" strokeWidth={1.1} />
+    </div>
+  )
+}
+
+/** The photo source menu Safari opens for a file input on the iPhone. */
+function IosFilePicker({ options }: { options: readonly string[] }) {
+  const icons = [ImageIcon, Camera, FileText]
+  return (
+    <div className="absolute left-1/2 top-[58%] z-20 w-[290px] -translate-x-1/2 overflow-hidden rounded-[13px] bg-white/95 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur" style={{ animation: 'nmDemoFade 200ms ease-out' }}>
+      {options.map((o, i) => {
+        const Icon = icons[i]
+        return (
+          <div
+            key={o}
+            data-demo={i === 0 ? 'story-library' : undefined}
+            className={`flex h-[44px] items-center justify-between gap-3 px-4 text-[17px] text-black ${i < options.length - 1 ? 'border-b border-black/10' : ''}`}
+          >
+            <span className="whitespace-nowrap">{o}</span>
+            <Icon className="h-5 w-5 shrink-0 text-black" strokeWidth={1.6} />
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+function StoryPage({ device, lang, has }: GuideView) {
+  const t = UI[lang].story
+  const phone = device === 'phone'
+  const picked = has('picked') && !has('posted')
+  const posting = has('posting')
+  const duration = has('dur7') ? 7 : 5
+  return (
+    <div className={`flex-1 bg-gray-50 ${phone ? 'px-4 pb-10 pt-4' : 'ml-[280px] px-6 pb-10 pt-6'}`}>
+      <div className="mx-auto max-w-2xl space-y-4">
+        <PageHeader Icon={Camera} title={t.title} subtitle={t.subtitle} action={t.back} />
+        <Saved id="story-success" show={has('posted')} text={t.success} />
+
+        <div className="rounded-lg border border-gray-200 bg-white p-5">
+          {!picked ? (
+            <div className="relative">
+              <div data-demo="story-pick" className="rounded-lg border-2 border-dashed border-gray-200 p-10 text-center">
+                <Upload className="mx-auto mb-3 h-8 w-8 text-gray-300" />
+                <p className="mb-1 text-sm font-semibold text-gray-700">{t.clickToUpload}</p>
+                <p className="text-xs text-gray-400">{t.imageOrVideo}</p>
+              </div>
+              {phone && has('sheet') && <IosFilePicker options={t.picker} />}
+            </div>
+          ) : (
+            <div className="space-y-4" style={{ animation: 'nmDemoFade 300ms ease-out' }}>
+              <div className="relative overflow-hidden rounded-lg bg-black">
+                <span className="absolute right-2 top-2 z-10 rounded-full bg-black/50 p-1.5 text-white">
+                  <X className="h-4 w-4" />
+                </span>
+                <div className="flex h-72 w-full items-center justify-center">
+                  <PortraitPhoto className="h-full" />
+                </div>
+              </div>
+              <div className="relative">
+                <span className={label}>{t.displayDuration}</span>
+                <SelectBox id="story-duration" value={t.seconds(duration)} placeholder="" />
+                {has('durOpen') && (
+                  <SelectMenu device={device} options={[3, 5, 7, 10].map(t.seconds)} pick={2} pickId="story-dur-7" current={1} placeholder={-1} />
+                )}
+              </div>
+              <span
+                data-demo="story-post"
+                className={`flex w-full items-center justify-center gap-2 rounded-lg bg-brand py-2.5 text-sm font-bold text-white ${posting ? 'opacity-50' : ''}`}
+              >
+                {posting ? <><Loader2 className="h-4 w-4 animate-spin" />{t.uploading}</> : <><Upload className="h-4 w-4" />{t.post}</>}
+              </span>
+              <p className="text-center text-xs text-gray-400">{t.visible24}</p>
+            </div>
+          )}
+        </div>
+
+        <div data-demo="story-active" className="rounded-lg border border-gray-200 bg-white p-5">
+          <div className="mb-3 flex items-center gap-2">
+            <Clock className="h-4 w-4 text-brand" />
+            <p className="text-sm font-bold text-gray-800">{t.active}</p>
+            <span className="ml-auto text-xs text-gray-400">{t.activeCount(has('posted') ? 1 : 0)}</span>
+          </div>
+          {has('posted') ? (
+            <div className={`grid gap-3 ${phone ? 'grid-cols-2' : 'grid-cols-3'}`}>
+              <div className="relative aspect-[9/16] overflow-hidden rounded-lg bg-black" style={{ animation: 'nmDemoFade 400ms ease-out' }}>
+                <PortraitPhoto className="h-full w-full" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                <div className="absolute left-2 top-2">
+                  <span className="rounded-full bg-black/40 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">{t.photo}</span>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-2">
+                  <div className="flex items-center gap-1 text-[10px] text-white/70">
+                    <Clock className="h-2.5 w-2.5" />{t.left}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <p className="py-6 text-center text-xs text-gray-400">{t.noActive}</p>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ───────────────────────── Public home page with the story strip ───────────────────────── */
+
+const OTHER_STORIES = ['Lara', 'Mia']
+
+/** The "your ad here" tile of an unsold side rail (`AdSpacePlaceholder`). */
+function RailTile({ lang }: { lang: Lang }) {
+  const t = UI[lang].publicHome
+  return (
+    <div
+      className="flex w-full max-w-[240px] flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-5 text-center"
+      style={{ aspectRatio: '2/3', borderColor: 'rgba(236,72,153,0.35)', background: 'rgba(255,255,255,0.55)' }}
+    >
+      <span className="flex h-12 w-12 items-center justify-center rounded-full" style={{ background: '#fce7f3' }}>
+        <Megaphone className="h-6 w-6" style={{ color: '#be185d' }} />
+      </span>
+      <span className="text-[10px] font-bold uppercase tracking-[0.14em]" style={{ color: '#be185d' }}>{t.adLabel}</span>
+      <span className="text-lg font-bold leading-snug text-gray-900">{t.adTitle}</span>
+      <span className="text-[13px] leading-relaxed text-gray-500">{t.adText}</span>
+      <span className="mt-1 rounded-lg px-4 py-2 text-sm font-semibold text-white" style={{ background: '#ec4899' }}>{t.adCta}</span>
+    </div>
+  )
+}
+
+function StoryStrip({ device, lang }: { device: Device; lang: Lang }) {
+  const t = UI[lang].publicHome
+  const phone = device === 'phone'
+  const size = phone ? 56 : 72
+  const name = `truncate font-medium ${phone ? 'mt-1 text-[10px]' : 'mt-2 text-[11px]'}`
+  const ring = (initial: string, mine: boolean) => (
+    <div className="relative">
+      <div className={`rounded-full ${phone ? 'p-[2px]' : 'p-[2.5px]'}`} style={{ width: size, height: size, background: 'linear-gradient(135deg, #ec4899, #f9a8d4, #89CFF0)' }}>
+        <div className="h-full w-full overflow-hidden rounded-full" style={{ border: '2px solid #e8f4fd', background: '#f1f5f9' }}>
+          <div
+            className={`flex h-full w-full items-center justify-center rounded-full font-bold text-white ${phone ? 'text-base' : 'text-lg'}`}
+            style={{ background: mine ? 'linear-gradient(135deg, #ec4899, #f9a8d4)' : 'linear-gradient(135deg, #a78bfa, #f9a8d4)' }}
+          >
+            {initial}
+          </div>
+        </div>
+      </div>
+      <span
+        className={`absolute bottom-0 right-0 flex items-center justify-center rounded-full font-bold ${phone ? 'h-4 w-4 text-[9px]' : 'h-5 w-5 text-[10px]'}`}
+        style={{ background: '#ec4899', color: 'white', border: '2px solid #e8f4fd' }}
+      >
+        1
+      </span>
+    </div>
+  )
+  return (
+    <div className={`rounded-xl ${phone ? 'px-3 py-3' : 'px-4 py-4'}`} style={{ background: '#e8f4fd', border: '1px solid rgba(137,207,240,0.35)' }}>
+      <div className={`flex items-center overflow-hidden ${phone ? 'gap-2 pb-1.5' : 'gap-4 pb-2'}`}>
+        <div className="shrink-0 text-center">
+          <div className="flex items-center justify-center rounded-full" style={{ width: size, height: size, background: '#fef7fa', border: '1.5px dashed #f9a8d4' }}>
+            <Plus className={phone ? 'h-5 w-5' : 'h-6 w-6'} style={{ color: '#ec4899' }} />
+          </div>
+          <p className={name} style={{ width: size, color: '#94a3b8' }}>{t.addStory}</p>
+        </div>
+        <div data-demo="story-ring" className="shrink-0 text-center">
+          {ring(SHOWNAME[0], true)}
+          <p className={name} style={{ width: size, color: '#475569' }}>{SHOWNAME}</p>
+        </div>
+        {OTHER_STORIES.map(n => (
+          <div key={n} className="shrink-0 text-center">
+            {ring(n[0], false)}
+            <p className={name} style={{ width: size, color: '#475569' }}>{n}</p>
+          </div>
+        ))}
+        {Array.from({ length: 12 }).map((_, i) => (
+          <div key={i} className="shrink-0 text-center">
+            <div className="flex items-center justify-center rounded-full" style={{ width: size, height: size, background: '#f8fafc', border: '1.5px dashed #e2e8f0' }}>
+              <User className={phone ? 'h-4 w-4' : 'h-5 w-5'} style={{ color: '#cbd5e1' }} />
+            </div>
+            <p className={name} style={{ width: size, color: '#e2e8f0' }}>—</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function PublicHomePage({ device, lang }: GuideView) {
+  const t = UI[lang].publicHome
+  const phone = device === 'phone'
+  const feed = (
+    <div className="flex min-w-0 flex-col gap-4">
+      <div className={`rounded-xl bg-white/70 ${phone ? 'px-4 py-3' : 'px-5 py-4'}`}>
+        <p className={`${phone ? 'text-xl' : 'text-2xl'} font-bold leading-tight text-gray-900`}>{t.h1}</p>
+      </div>
+      <StoryStrip device={device} lang={lang} />
+      <div className={`grid gap-2 ${phone ? 'grid-cols-1' : 'grid-cols-3 gap-3'}`}>
+        {[null, MapPin, Search].map((Icon, i) => (
+          <div key={i} className="flex h-[40px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-[13px] text-slate-400">
+            {Icon && <Icon className="h-3.5 w-3.5" />}
+            <span className="flex-1 truncate">{t.filters[i]}</span>
+            {!Icon && <ChevronDown className="h-4 w-4" />}
+          </div>
+        ))}
+      </div>
+      <div className={`grid grid-cols-2 ${phone ? 'gap-2' : 'gap-4'}`}>
+        {Array.from({ length: 4 }).map((_, i) =>
+          phone ? (
+            <div key={i} className="relative overflow-hidden rounded-[12px] bg-gradient-to-b from-pink-100 to-pink-200" style={{ aspectRatio: '3/4' }}>
+              <div className="absolute inset-x-2 bottom-2 space-y-1">
+                <span className="block h-2.5 w-14 rounded bg-white/80" />
+                <span className="block h-2 w-20 rounded bg-white/60" />
+              </div>
+            </div>
+          ) : (
+            <div key={i} className="flex h-[280px] overflow-hidden rounded-[12px] bg-white shadow-sm">
+              <div className="w-[36%] bg-gradient-to-b from-pink-100 to-pink-200" />
+              <div className="flex-1 space-y-2.5 px-4 py-3.5">
+                <span className="block h-3.5 w-16 rounded-full bg-pink-100" />
+                <span className="block h-4 w-28 rounded bg-gray-200" />
+                <span className="block h-2.5 w-24 rounded bg-gray-100" />
+                <span className="block h-2.5 w-full rounded bg-gray-100" />
+                <span className="block h-2.5 w-11/12 rounded bg-gray-100" />
+              </div>
+            </div>
+          ),
+        )}
+      </div>
+    </div>
+  )
+  return (
+    <div className="flex-1 pb-10" style={{ background: '#fce9f3' }}>
+      {phone ? (
+        <div className="px-2 pt-3">{feed}</div>
+      ) : (
+        // At 1280px the feed is flanked by the two ad rails (both unsold here).
+        <div className="grid grid-cols-[240px_minmax(0,1fr)_280px] items-start gap-x-5 px-4 pt-4">
+          <RailTile lang={lang} />
+          {feed}
+          <div className="flex justify-center"><RailTile lang={lang} /></div>
+        </div>
+      )}
     </div>
   )
 }

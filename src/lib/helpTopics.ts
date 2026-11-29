@@ -13,7 +13,7 @@
 
 export const HELP_PATH = '/hilfe'
 
-export type HelpIcon = 'account' | 'profile' | 'sedcard'
+export type HelpIcon = 'account' | 'profile' | 'sedcard' | 'story'
 
 export interface HelpTopic {
   slug: string
@@ -78,6 +78,22 @@ export const HELP_TOPICS: HelpTopic[] = [
       short: 'Sedcard',
       description:
         'What a sedcard is, how to activate it in the dashboard, how long it runs and how to make it more visible.',
+    },
+    bilingual: true,
+  },
+  {
+    slug: 'story-hochladen',
+    title: 'Story hochladen – animierte Anleitung',
+    short: 'Story hochladen',
+    description:
+      'So postest du als Model eine Story: Foto oder Video wählen, Anzeigedauer festlegen, posten – und wo sie danach 24 Stunden lang erscheint. Am Laptop und am Handy.',
+    icon: 'story',
+    minutes: 2,
+    en: {
+      title: 'Upload a story – animated guide',
+      short: 'Upload a story',
+      description:
+        'How to post a story as a model: pick a photo or video, set the display time, post – and where it then appears for 24 hours. On laptop and phone.',
     },
     bilingual: true,
   },
