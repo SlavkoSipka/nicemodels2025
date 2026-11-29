@@ -368,7 +368,7 @@ function eventLabel(e: FavDigestItem['events'][number]): string {
  * Reminder sent ~24h before a model's sedcard (ad package) expires.
  * `expiryLabel` is a human-readable, localized date string.
  */
-export function sendSedcardExpiringEmail(opts: BaseRecipient & { expiryLabel: string }) {
+export function sendSedcardExpiringEmail(opts: BaseRecipient & { expiryLabel: string; activatePath?: string }) {
   const name = opts.displayName || 'there'
   return sendEmail({
     to: opts.email,
@@ -387,7 +387,7 @@ export function sendSedcardExpiringEmail(opts: BaseRecipient & { expiryLabel: st
         <p>To keep your profile visible to visitors without interruption, renew your sedcard before it expires.</p>
       `,
       ctaLabel: 'Renew my sedcard',
-      ctaUrl: `${APP_URL}/dashboard/model/activate-ad`,
+      ctaUrl: `${APP_URL}${opts.activatePath ?? '/dashboard/model/activate-ad'}`,
     },
   })
 }
@@ -396,7 +396,7 @@ export function sendSedcardExpiringEmail(opts: BaseRecipient & { expiryLabel: st
  * Sent once after a model's sedcard (ad package) has expired and they no
  * longer have an active ad.
  */
-export function sendSedcardExpiredEmail(opts: BaseRecipient & { expiryLabel: string }) {
+export function sendSedcardExpiredEmail(opts: BaseRecipient & { expiryLabel: string; activatePath?: string }) {
   const name = opts.displayName || 'there'
   return sendEmail({
     to: opts.email,
@@ -412,7 +412,7 @@ export function sendSedcardExpiredEmail(opts: BaseRecipient & { expiryLabel: str
         <p>Your profile is no longer shown to visitors. You can reactivate it anytime — it only takes a minute and your profile details stay saved.</p>
       `,
       ctaLabel: 'Reactivate my sedcard',
-      ctaUrl: `${APP_URL}/dashboard/model/activate-ad`,
+      ctaUrl: `${APP_URL}${opts.activatePath ?? '/dashboard/model/activate-ad'}`,
     },
   })
 }

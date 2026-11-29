@@ -92,12 +92,13 @@ async function run(req: NextRequest) {
   const userIds = Array.from(byUser.keys())
   const { data: profiles } = await admin
     .from('profiles')
-    .select('id, email, username, is_blocked')
+    .select('id, email, username, role, is_blocked')
     .in('id', userIds)
   const profileById = new Map((profiles || []).map(p => [p.id, p]))
 
   const fmt: Intl.DateTimeFormatOptions = {
     day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit',
+    timeZone: 'Europe/Zurich',
   }
   const expiryLabel = (d: Date) => d.toLocaleDateString('en-CH', fmt)
 
@@ -107,6 +108,9 @@ async function run(req: NextRequest) {
   for (const [userId, computedList] of byUser) {
     const profile = profileById.get(userId)
     const hasActiveAd = computedList.some(c => c.start <= now && c.expiry > now)
+    const activatePath = profile?.role === 'company'
+      ? '/dashboard/company/activate-ad'
+      : '/dashboard/model/activate-ad'
 
     for (const { item, start, expiry } of computedList) {
       const started = start <= now
@@ -116,13 +120,18 @@ async function run(req: NextRequest) {
       // ── Reminder: active, expiring within next 24h, not yet reminded ──
       if (isActiveNow && !item.reminder_email_sent_at) {
         const msToExpiry = expiry.getTime() - now.getTime()
+        // A later package that starts before this one ends means it was already renewed.
+        const renewed = computedList.some(
+          c => c.item.id !== item.id && c.start <= expiry && c.expiry > expiry,
+        )
         if (msToExpiry <= DAY_MS) {
-          if (profile?.email && !profile.is_blocked) {
+          if (!renewed && profile?.email && !profile.is_blocked) {
             await sendSedcardExpiringEmail({
               email: profile.email,
               userId,
               displayName: profile.username,
               expiryLabel: expiryLabel(expiry),
+              activatePath,
             })
             reminders++
           }
@@ -142,6 +151,7 @@ async function run(req: NextRequest) {
             userId,
             displayName: profile.username,
             expiryLabel: expiryLabel(expiry),
+            activatePath,
           })
           expiredSent++
         }
