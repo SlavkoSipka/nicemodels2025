@@ -684,7 +684,11 @@
       "sedcardHours": "{count, plural, one {# hour} other {# hours}}",
       "activateSedcard": "Activate sedcard",
       "sedcardActivated": "Sedcard activated.",
-      "sedcardFailed": "Could not activate the sedcard."
+      "sedcardFailed": "Could not activate the sedcard.",
+      "tattoo": "Tatuaggio",
+      "piercing": "Piercing",
+      "website": "Sito web / link",
+      "websiteInvalid": "Inserisci un indirizzo web valido, ad es. https://esempio.com"
     },
     "clubEdit": {
       "back": "Back to Clubs",
@@ -1534,7 +1538,9 @@
         "occasionally": "Occasionalmente",
         "saving": "Salvataggio...",
         "saveChanges": "Salva modifiche",
-        "cancel": "Annulla"
+        "cancel": "Annulla",
+        "tattoo": "Tatuaggio",
+        "piercing": "Piercing"
       },
       "aboutMe": {
         "title": "Modifica profilo — Chi sono",
@@ -1569,7 +1575,9 @@
         "saveFailed": "Salvataggio dei dettagli di contatto non riuscito",
         "saving": "Salvataggio...",
         "save": "Salva",
-        "cancel": "Annulla"
+        "cancel": "Annulla",
+        "website": "Sito web / link",
+        "websiteInvalid": "Inserisci un indirizzo web valido, ad es. https://esempio.com"
       },
       "statistics": {
         "title": "Statistiche",
@@ -3157,7 +3165,9 @@
       "langStar2": "2 stelle — Base: conversazioni semplici in situazioni quotidiane.",
       "langStar3": "3 stelle — Discreto: a proprio agio nella maggior parte dei contesti sociali e di viaggio comuni.",
       "langStar4": "4 stelle — Buono: ottima fluidità; argomenti complessi con solo piccole lacune.",
-      "langStar5": "5 stelle — Eccellente / madrelingua: piena fluidità in contesti professionali e sociali."
+      "langStar5": "5 stelle — Eccellente / madrelingua: piena fluidità in contesti professionali e sociali.",
+      "statTattoo": "Tatuaggio",
+      "statPiercing": "Piercing"
     }
   },
   "onboarding": {

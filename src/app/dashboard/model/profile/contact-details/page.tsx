@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { createClient } from '@/lib/supabase/client'
 import { Phone, Save, CheckCircle, AlertCircle } from 'lucide-react'
+import { externalUrl } from '@/lib/externalUrl'
 import PhoneInput from '@/components/ui/PhoneInput'
 
 export default function ContactDetailsPage() {
@@ -25,6 +26,7 @@ export default function ContactDetailsPage() {
   const [hasTelegram, setHasTelegram] = useState(false)
   const [contactInstruction, setContactInstruction] = useState<'sms_and_call' | 'sms_only' | 'no_sms'>('sms_and_call')
   const [noWithheldNumbers, setNoWithheldNumbers] = useState(false)
+  const [website, setWebsite] = useState('')
   const [otherInstructions, setOtherInstructions] = useState('')
 
   useEffect(() => {
@@ -44,6 +46,7 @@ export default function ContactDetailsPage() {
           setHasTelegram(data.has_telegram || false)
           setContactInstruction(data.contact_instruction || 'sms_and_call')
           setNoWithheldNumbers(data.no_withheld_numbers || false)
+          setWebsite(data.website || '')
           setOtherInstructions(data.other_instructions || '')
         }
       } catch {
@@ -54,6 +57,8 @@ export default function ContactDetailsPage() {
   }, [])
 
   const handleSave = async () => {
+    const websiteUrl = externalUrl(website)
+    if (website.trim() && !websiteUrl) { setSuccess(false); setError(t('websiteInvalid')); return }
     try {
       setSaving(true); setError(''); setSuccess(false)
       const { data: { user } } = await supabase.auth.getUser()
@@ -62,7 +67,7 @@ export default function ContactDetailsPage() {
         model_id: user.id, show_phone_number: showPhoneNumber, show_phone_on_card: showPhoneOnCard,
         country_code: countryCode, phone_number: phoneNumber, has_viber: hasViber,
         has_whatsapp: hasWhatsapp, has_telegram: hasTelegram, contact_instruction: contactInstruction,
-        no_withheld_numbers: noWithheldNumbers, other_instructions: otherInstructions,
+        no_withheld_numbers: noWithheldNumbers, other_instructions: otherInstructions, website: websiteUrl,
         updated_at: new Date().toISOString()
       }, { onConflict: 'model_id' })
       if (e) throw e
@@ -184,6 +189,13 @@ export default function ContactDetailsPage() {
               className="w-4 h-4 text-brand border-gray-300 rounded focus:ring-brand" />
             <span className="text-sm font-semibold text-gray-900">{t('noWithheld')}</span>
           </label>
+
+          {/* Website */}
+          <div>
+            <label className="block text-xs font-bold text-gray-800 mb-1">{t('website')}</label>
+            <input type="text" inputMode="url" value={website} onChange={e => setWebsite(e.target.value)}
+              placeholder="https://" className={inputCls} />
+          </div>
 
           {/* Other instructions */}
           <div>

@@ -684,7 +684,11 @@
       "sedcardHours": "{count, plural, one {# Stunde} other {# Stunden}}",
       "activateSedcard": "Sedcard aktivieren",
       "sedcardActivated": "Sedcard aktiviert.",
-      "sedcardFailed": "Sedcard konnte nicht aktiviert werden."
+      "sedcardFailed": "Sedcard konnte nicht aktiviert werden.",
+      "tattoo": "Tattoo",
+      "piercing": "Piercing",
+      "website": "Website / Link",
+      "websiteInvalid": "Bitte eine gültige Webadresse eingeben, z. B. https://beispiel.com"
     },
     "clubEdit": {
       "back": "Zurück zu Clubs",
@@ -1534,7 +1538,9 @@
         "occasionally": "Gelegentlich",
         "saving": "Speichern...",
         "saveChanges": "Änderungen speichern",
-        "cancel": "Abbrechen"
+        "cancel": "Abbrechen",
+        "tattoo": "Tattoo",
+        "piercing": "Piercing"
       },
       "aboutMe": {
         "title": "Profil bearbeiten — Über mich",
@@ -1569,7 +1575,9 @@
         "saveFailed": "Kontaktdaten konnten nicht gespeichert werden",
         "saving": "Speichern...",
         "save": "Speichern",
-        "cancel": "Abbrechen"
+        "cancel": "Abbrechen",
+        "website": "Website / Link",
+        "websiteInvalid": "Bitte eine gültige Webadresse eingeben, z. B. https://beispiel.com"
       },
       "statistics": {
         "title": "Statistik",
@@ -3157,7 +3165,9 @@
       "langStar2": "2 Sterne — Basis: einfache Gespräche in Alltagssituationen.",
       "langStar3": "3 Sterne — Mittel: souverän in den meisten sozialen und Reise-Kontexten.",
       "langStar4": "4 Sterne — Gut: starke Sprachgewandtheit; komplexe Themen mit kleinen Lücken.",
-      "langStar5": "5 Sterne — Ausgezeichnet / muttersprachlich: volle Sprachgewandtheit in Beruf und Alltag."
+      "langStar5": "5 Sterne — Ausgezeichnet / muttersprachlich: volle Sprachgewandtheit in Beruf und Alltag.",
+      "statTattoo": "Tattoo",
+      "statPiercing": "Piercing"
     }
   },
   "onboarding": {

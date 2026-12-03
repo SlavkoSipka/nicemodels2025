@@ -684,7 +684,11 @@
       "sedcardHours": "{count, plural, one {# hour} other {# hours}}",
       "activateSedcard": "Activate sedcard",
       "sedcardActivated": "Sedcard activated.",
-      "sedcardFailed": "Could not activate the sedcard."
+      "sedcardFailed": "Could not activate the sedcard.",
+      "tattoo": "Татуировка",
+      "piercing": "Пирсинг",
+      "website": "Сайт / ссылка",
+      "websiteInvalid": "Введите корректный адрес сайта, например https://example.com"
     },
     "clubEdit": {
       "back": "Back to Clubs",
@@ -1534,7 +1538,9 @@
         "occasionally": "Иногда",
         "saving": "Сохранение...",
         "saveChanges": "Сохранить изменения",
-        "cancel": "Отмена"
+        "cancel": "Отмена",
+        "tattoo": "Татуировка",
+        "piercing": "Пирсинг"
       },
       "aboutMe": {
         "title": "Редактировать профиль — Обо мне",
@@ -1569,7 +1575,9 @@
         "saveFailed": "Не удалось сохранить контактные данные",
         "saving": "Сохранение...",
         "save": "Сохранить",
-        "cancel": "Отмена"
+        "cancel": "Отмена",
+        "website": "Сайт / ссылка",
+        "websiteInvalid": "Введите корректный адрес сайта, например https://example.com"
       },
       "statistics": {
         "title": "Статистика",
@@ -3157,7 +3165,9 @@
       "langStar2": "2 звезды — базовый: простые разговоры в повседневных ситуациях.",
       "langStar3": "3 звезды — средний: уверенно в большинстве бытовых и туристических ситуаций.",
       "langStar4": "4 звезды — хороший: высокая беглость; сложные темы лишь с небольшими пробелами.",
-      "langStar5": "5 звёзд — отличный / на уровне носителя: полная беглость в профессиональной и социальной среде."
+      "langStar5": "5 звёзд — отличный / на уровне носителя: полная беглость в профессиональной и социальной среде.",
+      "statTattoo": "Татуировка",
+      "statPiercing": "Пирсинг"
     }
   },
   "onboarding": {

@@ -684,7 +684,11 @@
       "sedcardHours": "{count, plural, one {# hour} other {# hours}}",
       "activateSedcard": "Activate sedcard",
       "sedcardActivated": "Sedcard activated.",
-      "sedcardFailed": "Could not activate the sedcard."
+      "sedcardFailed": "Could not activate the sedcard.",
+      "tattoo": "Tetoválás",
+      "piercing": "Piercing",
+      "website": "Weboldal / link",
+      "websiteInvalid": "Adj meg egy érvényes webcímet, pl. https://example.com"
     },
     "clubEdit": {
       "back": "Back to Clubs",
@@ -1534,7 +1538,9 @@
         "occasionally": "Alkalmanként",
         "saving": "Mentés...",
         "saveChanges": "Változtatások mentése",
-        "cancel": "Mégse"
+        "cancel": "Mégse",
+        "tattoo": "Tetoválás",
+        "piercing": "Piercing"
       },
       "aboutMe": {
         "title": "Profil szerkesztése — Rólam",
@@ -1569,7 +1575,9 @@
         "saveFailed": "A kapcsolattartási adatok mentése sikertelen",
         "saving": "Mentés...",
         "save": "Mentés",
-        "cancel": "Mégse"
+        "cancel": "Mégse",
+        "website": "Weboldal / link",
+        "websiteInvalid": "Adj meg egy érvényes webcímet, pl. https://example.com"
       },
       "statistics": {
         "title": "Statisztikák",
@@ -3157,7 +3165,9 @@
       "langStar2": "2 csillag — Alap: egyszerű beszélgetések hétköznapi helyzetekben.",
       "langStar3": "3 csillag — Közepes: magabiztos a legtöbb szokásos társadalmi és utazási helyzetben.",
       "langStar4": "4 csillag — Jó: erős folyékonyság; összetett témák, csak kisebb hiányosságokkal.",
-      "langStar5": "5 csillag — Kiváló / anyanyelvi szintű: teljes folyékonyság szakmai és társadalmi környezetben."
+      "langStar5": "5 csillag — Kiváló / anyanyelvi szintű: teljes folyékonyság szakmai és társadalmi környezetben.",
+      "statTattoo": "Tetoválás",
+      "statPiercing": "Piercing"
     }
   },
   "onboarding": {

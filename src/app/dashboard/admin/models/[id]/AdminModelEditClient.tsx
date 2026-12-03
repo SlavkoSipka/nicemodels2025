@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { externalUrl } from '@/lib/externalUrl'
 import Link from 'next/link'
 import {
   ArrowLeft, Save, CheckCircle, AlertCircle, User, MapPin, Phone,
@@ -131,6 +132,8 @@ export default function AdminModelEditClient({
     pubic_hair: norm(modelDetails?.pubic_hair),
     smoking: norm(modelDetails?.smoking),
     drinking: norm(modelDetails?.drinking),
+    has_tattoo: modelDetails?.has_tattoo === true ? 'yes' : modelDetails?.has_tattoo === false ? 'no' : '',
+    has_piercing: modelDetails?.has_piercing === true ? 'yes' : modelDetails?.has_piercing === false ? 'no' : '',
     special_characteristics: modelDetails?.special_characteristics || '',
     about_me: modelDetails?.about_me || '',
   })
@@ -153,6 +156,7 @@ export default function AdminModelEditClient({
     has_telegram: contactDetails?.has_telegram || false,
     contact_instruction: contactDetails?.contact_instruction || 'sms_and_call',
     no_withheld_numbers: contactDetails?.no_withheld_numbers || false,
+    website: contactDetails?.website || '',
     other_instructions: contactDetails?.other_instructions || '',
   })
 
@@ -218,6 +222,7 @@ export default function AdminModelEditClient({
   const handleSave = async () => {
     setError(''); setSuccess('')
     if (!bio.showname) { setError(t('shownameRequired')); return }
+    if (contact.website.trim() && !externalUrl(contact.website)) { setError(t('websiteInvalid')); return }
     setSaving(true)
 
     try {
@@ -263,6 +268,8 @@ export default function AdminModelEditClient({
             pubic_hair: bio.pubic_hair || null,
             smoking: bio.smoking || null,
             drinking: bio.drinking || null,
+            has_tattoo: bio.has_tattoo ? bio.has_tattoo === 'yes' : null,
+            has_piercing: bio.has_piercing ? bio.has_piercing === 'yes' : null,
             special_characteristics: bio.special_characteristics || null,
             about_me: bio.about_me || null,
             city: city || null,
@@ -291,6 +298,7 @@ export default function AdminModelEditClient({
             has_telegram: contact.has_telegram,
             contact_instruction: contact.contact_instruction,
             no_withheld_numbers: contact.no_withheld_numbers,
+            website: externalUrl(contact.website),
             other_instructions: contact.other_instructions,
             updated_at: new Date().toISOString(),
           },
@@ -568,6 +576,22 @@ export default function AdminModelEditClient({
                       <option value="yes">{tc('yes')}</option><option value="no">{tc('no')}</option><option value="occasionally">{t('occasionally')}</option>
                     </select>
                   </div>
+                  <div>
+                    <label className={labelCls}>{t('tattoo')}</label>
+                    <select value={bio.has_tattoo} onChange={e => setBio(p => ({ ...p, has_tattoo: e.target.value }))} className={inputCls}>
+                      <option value="">{tc('select')}</option>
+                      <option value="yes">{tc('yes')}</option>
+                      <option value="no">{tc('no')}</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className={labelCls}>{t('piercing')}</label>
+                    <select value={bio.has_piercing} onChange={e => setBio(p => ({ ...p, has_piercing: e.target.value }))} className={inputCls}>
+                      <option value="">{tc('select')}</option>
+                      <option value="yes">{tc('yes')}</option>
+                      <option value="no">{tc('no')}</option>
+                    </select>
+                  </div>
                 </div>
                 <div>
                   <label className={labelCls}>{t('specialCharacteristics')}</label>
@@ -700,6 +724,11 @@ export default function AdminModelEditClient({
                   className="w-4 h-4 text-brand rounded" />
                 <span className="text-sm font-semibold text-gray-900">{t('noWithheldNumbers')}</span>
               </label>
+              <div>
+                <label className={labelCls}>{t('website')}</label>
+                <input type="text" inputMode="url" value={contact.website} placeholder="https://"
+                  onChange={e => setContact(p => ({ ...p, website: e.target.value }))} className={inputCls} />
+              </div>
               <div>
                 <label className={labelCls}>{t('otherInstructions')}</label>
                 <textarea value={contact.other_instructions}

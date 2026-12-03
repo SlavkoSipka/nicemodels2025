@@ -684,7 +684,11 @@
       "sedcardHours": "{count, plural, one {# hour} other {# hours}}",
       "activateSedcard": "Activate sedcard",
       "sedcardActivated": "Sedcard activated.",
-      "sedcardFailed": "Could not activate the sedcard."
+      "sedcardFailed": "Could not activate the sedcard.",
+      "tattoo": "Tatuaj",
+      "piercing": "Piercing",
+      "website": "Site web / link",
+      "websiteInvalid": "Introdu o adresă web validă, de ex. https://exemplu.com"
     },
     "clubEdit": {
       "back": "Back to Clubs",
@@ -1534,7 +1538,9 @@
         "occasionally": "Ocazional",
         "saving": "Se salvează...",
         "saveChanges": "Salvează modificările",
-        "cancel": "Anulează"
+        "cancel": "Anulează",
+        "tattoo": "Tatuaj",
+        "piercing": "Piercing"
       },
       "aboutMe": {
         "title": "Editează profilul — Despre mine",
@@ -1569,7 +1575,9 @@
         "saveFailed": "Salvarea datelor de contact a eșuat",
         "saving": "Se salvează...",
         "save": "Salvează",
-        "cancel": "Anulează"
+        "cancel": "Anulează",
+        "website": "Site web / link",
+        "websiteInvalid": "Introdu o adresă web validă, de ex. https://exemplu.com"
       },
       "statistics": {
         "title": "Statistici",
@@ -3157,7 +3165,9 @@
       "langStar2": "2 stele — De bază: conversații simple în situații de zi cu zi.",
       "langStar3": "3 stele — Mediu: confortabil în majoritatea contextelor sociale și de călătorie obișnuite.",
       "langStar4": "4 stele — Bun: fluență puternică; subiecte complexe cu doar mici lacune.",
-      "langStar5": "5 stele — Excelent / nivel nativ: fluență completă în medii profesionale și sociale."
+      "langStar5": "5 stele — Excelent / nivel nativ: fluență completă în medii profesionale și sociale.",
+      "statTattoo": "Tatuaj",
+      "statPiercing": "Piercing"
     }
   },
   "onboarding": {

@@ -684,7 +684,11 @@
       "sedcardHours": "{count, plural, one {# heure} other {# heures}}",
       "activateSedcard": "Activer la sedcard",
       "sedcardActivated": "Sedcard activée.",
-      "sedcardFailed": "Impossible d'activer la sedcard."
+      "sedcardFailed": "Impossible d'activer la sedcard.",
+      "tattoo": "Tatouage",
+      "piercing": "Piercing",
+      "website": "Site web / lien",
+      "websiteInvalid": "Veuillez saisir une adresse web valide, p. ex. https://exemple.com"
     },
     "clubEdit": {
       "back": "Back to Clubs",
@@ -1534,7 +1538,9 @@
         "occasionally": "Occasionnellement",
         "saving": "Enregistrement...",
         "saveChanges": "Enregistrer les modifications",
-        "cancel": "Annuler"
+        "cancel": "Annuler",
+        "tattoo": "Tatouage",
+        "piercing": "Piercing"
       },
       "aboutMe": {
         "title": "Modifier le profil — À propos de moi",
@@ -1569,7 +1575,9 @@
         "saveFailed": "Impossible d'enregistrer les coordonnées",
         "saving": "Enregistrement...",
         "save": "Enregistrer",
-        "cancel": "Annuler"
+        "cancel": "Annuler",
+        "website": "Site web / lien",
+        "websiteInvalid": "Veuillez saisir une adresse web valide, p. ex. https://exemple.com"
       },
       "statistics": {
         "title": "Statistiques",
@@ -3157,7 +3165,9 @@
       "langStar2": "2 étoiles — Basique : conversations simples dans des situations quotidiennes.",
       "langStar3": "3 étoiles — Moyen : à l'aise dans la plupart des contextes sociaux et de voyage.",
       "langStar4": "4 étoiles — Bon : grande aisance ; sujets complexes avec quelques petites lacunes.",
-      "langStar5": "5 étoiles — Excellent / langue maternelle : maîtrise totale en milieu professionnel et social."
+      "langStar5": "5 étoiles — Excellent / langue maternelle : maîtrise totale en milieu professionnel et social.",
+      "statTattoo": "Tatouage",
+      "statPiercing": "Piercing"
     }
   },
   "onboarding": {

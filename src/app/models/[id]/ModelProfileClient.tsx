@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
+import { externalUrl } from '@/lib/externalUrl'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import { htmlToPlainText } from '@/lib/plainText'
@@ -985,10 +986,20 @@ export default function ModelProfileClient({ modelData, allModelIds, prevId: ser
                             <Mail className="w-4 h-4" style={{ color: '#EC4899' }} /> {contactDetails.email}
                           </a>
                         )}
-                        {contactDetails.website && (
-                          <a href={contactDetails.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm transition-colors" style={{ color: '#475569' }}>
-                            <Globe className="w-4 h-4" style={{ color: '#EC4899' }} /> {contactDetails.website}
+                        {externalUrl(contactDetails.website) && (
+                          <a href={externalUrl(contactDetails.website)!} target="_blank" rel="noopener noreferrer nofollow ugc" className="flex items-center gap-2 text-sm transition-colors" style={{ color: '#475569' }}>
+                            <Globe className="w-4 h-4 shrink-0" style={{ color: '#EC4899' }} /> <span className="break-all">{contactDetails.website}</span>
                           </a>
+                        )}
+                        {contactDetails.other_instructions?.trim() && (
+                          <p className="text-sm leading-relaxed whitespace-pre-line break-words" style={{ color: '#475569' }}>
+                            {(contactDetails.other_instructions.trim() as string).split(/(https?:\/\/\S+)/).map((part, i) => {
+                              const href = i % 2 === 1 ? externalUrl(part) : null
+                              return href
+                                ? <a key={i} href={href} target="_blank" rel="noopener noreferrer nofollow ugc" className="underline break-all" style={{ color: '#EC4899' }}>{part}</a>
+                                : part
+                            })}
+                          </p>
                         )}
                       </div>
                     ) : (
@@ -1037,6 +1048,8 @@ export default function ModelProfileClient({ modelData, allModelIds, prevId: ser
                   modelDetails.nationality && [t('statNationality'), modelDetails.nationality],
                   modelDetails.dress_size  && [t('statDress'),       modelDetails.dress_size.toUpperCase()],
                   genderLabel              && [t('statGender'),      genderLabel],
+                  typeof modelDetails.has_tattoo === 'boolean' && [t('statTattoo'), modelDetails.has_tattoo ? t('yes') : t('no')],
+                  typeof modelDetails.has_piercing === 'boolean' && [t('statPiercing'), modelDetails.has_piercing ? t('yes') : t('no')],
                 ].filter(Boolean)
                 if (!statRows.length) return null
                 return (

@@ -684,7 +684,11 @@
       "sedcardHours": "{count, plural, one {# hour} other {# hours}}",
       "activateSedcard": "Activate sedcard",
       "sedcardActivated": "Sedcard activated.",
-      "sedcardFailed": "Could not activate the sedcard."
+      "sedcardFailed": "Could not activate the sedcard.",
+      "tattoo": "Tattoo",
+      "piercing": "Piercing",
+      "website": "Website / link",
+      "websiteInvalid": "Please enter a valid web address, e.g. https://example.com"
     },
     "clubEdit": {
       "back": "Back to Clubs",
@@ -1534,7 +1538,9 @@
         "occasionally": "Occasionally",
         "saving": "Saving...",
         "saveChanges": "Save Changes",
-        "cancel": "Cancel"
+        "cancel": "Cancel",
+        "tattoo": "Tattoo",
+        "piercing": "Piercing"
       },
       "aboutMe": {
         "title": "Edit Profile — About Me",
@@ -1569,7 +1575,9 @@
         "saveFailed": "Failed to save contact details",
         "saving": "Saving...",
         "save": "Save",
-        "cancel": "Cancel"
+        "cancel": "Cancel",
+        "website": "Website / link",
+        "websiteInvalid": "Please enter a valid web address, e.g. https://example.com"
       },
       "statistics": {
         "title": "Statistics",
@@ -3157,7 +3165,9 @@
       "langStar2": "2 stars — Basic: simple conversations in everyday situations.",
       "langStar3": "3 stars — Fair: comfortable in most common social and travel contexts.",
       "langStar4": "4 stars — Good: strong fluency; complex topics with only small gaps.",
-      "langStar5": "5 stars — Excellent / native-like: full fluency in professional and social settings."
+      "langStar5": "5 stars — Excellent / native-like: full fluency in professional and social settings.",
+      "statTattoo": "Tattoo",
+      "statPiercing": "Piercing"
     }
   },
   "onboarding": {

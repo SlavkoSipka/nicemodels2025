@@ -36,6 +36,8 @@ export default function BiographyEditPage() {
     pubic_hair: '',
     smoking: '',
     drinking: '',
+    has_tattoo: '',
+    has_piercing: '',
     special_characteristics: '',
   })
 
@@ -72,6 +74,8 @@ export default function BiographyEditPage() {
             pubic_hair: norm(md.pubic_hair),
             smoking: norm(md.smoking),
             drinking: norm(md.drinking),
+            has_tattoo: md.has_tattoo === true ? 'yes' : md.has_tattoo === false ? 'no' : '',
+            has_piercing: md.has_piercing === true ? 'yes' : md.has_piercing === false ? 'no' : '',
             special_characteristics: md.special_characteristics || '',
           })
         }
@@ -112,6 +116,8 @@ export default function BiographyEditPage() {
         pubic_hair: formData.pubic_hair || null,
         smoking: formData.smoking || null,
         drinking: formData.drinking || null,
+        has_tattoo: formData.has_tattoo ? formData.has_tattoo === 'yes' : null,
+        has_piercing: formData.has_piercing ? formData.has_piercing === 'yes' : null,
         special_characteristics: formData.special_characteristics || null,
       }, { onConflict: 'model_id' })
 
@@ -394,6 +400,22 @@ export default function BiographyEditPage() {
                 <option value="yes">{t('yes')}</option>
                 <option value="no">{t('no')}</option>
                 <option value="occasionally">{t('occasionally')}</option>
+              </select>
+            </div>
+            <div>
+              <label className={labelCls}>{t('tattoo')}</label>
+              <select value={formData.has_tattoo} onChange={e => handleChange('has_tattoo', e.target.value)} className={inputCls}>
+                <option value="">{tc('select')}</option>
+                <option value="yes">{t('yes')}</option>
+                <option value="no">{t('no')}</option>
+              </select>
+            </div>
+            <div>
+              <label className={labelCls}>{t('piercing')}</label>
+              <select value={formData.has_piercing} onChange={e => handleChange('has_piercing', e.target.value)} className={inputCls}>
+                <option value="">{tc('select')}</option>
+                <option value="yes">{t('yes')}</option>
+                <option value="no">{t('no')}</option>
               </select>
             </div>
           </div>

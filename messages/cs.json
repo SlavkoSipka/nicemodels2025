@@ -684,7 +684,11 @@
       "sedcardHours": "{count, plural, one {# hour} other {# hours}}",
       "activateSedcard": "Activate sedcard",
       "sedcardActivated": "Sedcard activated.",
-      "sedcardFailed": "Could not activate the sedcard."
+      "sedcardFailed": "Could not activate the sedcard.",
+      "tattoo": "Tetování",
+      "piercing": "Piercing",
+      "website": "Web / odkaz",
+      "websiteInvalid": "Zadejte platnou webovou adresu, např. https://example.com"
     },
     "clubEdit": {
       "back": "Back to Clubs",
@@ -1534,7 +1538,9 @@
         "occasionally": "Příležitostně",
         "saving": "Ukládání...",
         "saveChanges": "Uložit změny",
-        "cancel": "Zrušit"
+        "cancel": "Zrušit",
+        "tattoo": "Tetování",
+        "piercing": "Piercing"
       },
       "aboutMe": {
         "title": "Upravit profil — O mně",
@@ -1569,7 +1575,9 @@
         "saveFailed": "Uložení kontaktních údajů se nezdařilo",
         "saving": "Ukládání...",
         "save": "Uložit",
-        "cancel": "Zrušit"
+        "cancel": "Zrušit",
+        "website": "Web / odkaz",
+        "websiteInvalid": "Zadejte platnou webovou adresu, např. https://example.com"
       },
       "statistics": {
         "title": "Statistiky",
@@ -3157,7 +3165,9 @@
       "langStar2": "2 hvězdy — Základní: jednoduché konverzace v běžných situacích.",
       "langStar3": "3 hvězdy — Slušná: pohodlně ve většině běžných společenských a cestovních situací.",
       "langStar4": "4 hvězdy — Dobrá: vysoká plynulost; složitá témata jen s drobnými nedostatky.",
-      "langStar5": "5 hvězd — Výborná / na úrovni rodilého mluvčího: plná plynulost v profesionálním i společenském prostředí."
+      "langStar5": "5 hvězd — Výborná / na úrovni rodilého mluvčího: plná plynulost v profesionálním i společenském prostředí.",
+      "statTattoo": "Tetování",
+      "statPiercing": "Piercing"
     }
   },
   "onboarding": {
